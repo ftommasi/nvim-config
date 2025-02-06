@@ -1,3 +1,5 @@
 require("ftommasi.remap")
 require("ftommasi.packer")
-print('hello from custom folder')
+require("ftommasi.set")
+
+vim.cmd.colorscheme("rose-pine")

@@ -30,3 +30,30 @@ vim.opt.updatetime = 50
 vim.opt.colorcolumn = "80" --Might change this based on commit hooks or something else
 
 vim.g.mapleader = " "
+
+vim.opt.number = true
+vim.opt.relativenumber = true
+
+-- format on save used for rust-analyzer
+vim.api.nvim_create_autocmd("LspAttach",{
+    group = vim.api.nvim_create_augroup("lsp", { clear = true }),
+    callback = function(args)
+        vim.api.nvim_create_autocmd("BufWritePre",{
+            buffer = args.buf,
+            callback = function()
+                vim.lsp.buf.format { async = false, id = args.data.client_id }
+            end,
+        })
+    end 
+})
+
+-- set rose-pine as default colorscheme
+vim.api.nvim_create_autocmd("ColorScheme",{
+    pattern = "*",
+    callback = function()
+        vim.cmd("colorscheme rose-pine")
+    end
+})
+
+
+
